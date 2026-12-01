@@ -30,7 +30,7 @@ hf download harness-hub/termgrade-train-harbor --repo-type dataset \
 |---|---|
 | `HF_TOKEN` | https://huggingface.co/settings/tokens |
 
-A read token is enough for the datasets. A write token is only needed later, to sync the xai Space. The Space source is already on GitHub. It is not on https://huggingface.co/spaces/lyffseba/xai yet.
+A read token is enough for the datasets. A write token is only needed to sync the xai Space. The Space is https://huggingface.co/spaces/lyffseba/xai. The public continuation notes are in the pw3n README. The xai GitHub repository is private.
 
 ## Not required for this run
 

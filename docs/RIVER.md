@@ -10,6 +10,8 @@ River does not replace Modal, and it does not replace pi.
 
 The call is inference, not training. River's default for this model is reasoning `xhigh`. pw3n sends `reasoning_effort=none`, temperature `0`, and 4096 max tokens, matching the PINGI eval's thinking-off setting. Tool calls come back in the assistant message. This process runs them in the Modal sandbox and sends the tool result back to River. River's own docs say the application executes tools. That application is pw3n.
 
+The request a new machine must reproduce is in the [README](../README.md#river-inference-call). Do not put `RIVER_API_KEY` in git. Header: `Authorization: Bearer $RIVER_API_KEY`. Endpoint: `POST /v1/chat/completions`. Also used: `GET /v1/models`, to confirm the key can see `Qwen/Qwen3.8-27B-FP8` before spending.
+
 ## What River is not doing
 
 - It is not hosting the Harbor image. That is Modal, in environment `pingi`, app `pw3n`.
