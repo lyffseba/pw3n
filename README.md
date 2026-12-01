@@ -1,23 +1,41 @@
 # pwendi
 
-The PINGI held-out benchmark, scored on base `Qwen/Qwen3.8-27B` instead of Inkling.
+The missing Qwen column for the PINGI bench.
 
-Same 20 tasks. Same `pi` tools (`read`, `bash`, `edit`, `write`). Same thinking-off, temperature `0`, 25-turn cap. Modal runs the Harbor container. River only answers the model call.
+PINGI trained Inkling-2-Mini before anyone scored base `Qwen/Qwen3.8-27B` on the same tasks. pwendi is that comparison. It does not train a model and it does not release weights.
 
-Published reference, already measured: base Inkling **10/20**, `pingi-pilot` **11/20**, one new solve, none lost. pwendi adds the Qwen column. It does not retrain either model.
+| | |
+|---|---|
+| Protocol | [docs/PROTOCOL.md](docs/PROTOCOL.md) |
+| River, Modal, and pi | [docs/RIVER.md](docs/RIVER.md) |
+| Smoke | [docs/SMOKE.md](docs/SMOKE.md) |
+| PINGI record | [FINDINGS.md](https://github.com/lyffseba/pingi/blob/main/docs/FINDINGS.md) |
+| Research notes | [lyffseba/xai](https://github.com/lyffseba/xai) |
 
-## Why River, and why not only River
+## What is held fixed
 
-River hosts Qwen and speaks tool calls. It does not run `test.sh`. Modal does. See [docs/RIVER.md](docs/RIVER.md).
+Same 20 held-out Harbor tasks. Same `pi` tools: `read`, `bash`, `edit`, `write`. Thinking off, temperature `0`, 25 turns, 4096 generation tokens. Modal runs `test.sh`. River only answers the model call, at inference prices, with `reasoning_effort=none`.
 
-Send `reasoning_effort=none`. If that field is omitted, River runs this model at `xhigh`, which is a different benchmark and a larger bill.
+If that field is omitted, River runs Qwen3.8 at `xhigh`. That would not be this benchmark.
+
+## What PINGI already measured
+
+Do not average these.
+
+| Check | Result |
+|---|---|
+| 20-task paired eval | Pilot 11/20, base Inkling 10/20, +1 / −0 |
+| 60 fresh tasks | Pilot 23/60, base 27/60, +3 / −7 |
+| 10 disagreements at `high` | Both worse than their `none` scores on that slice |
+
+pwendi adds Qwen on the original 20. That cell is empty until a live run.
 
 ## Commands
 
 ```bash
 make test
+make smoke
 PYTHONPATH=src python3 -m pwendi plan
-PYTHONPATH=src python3 -m pwendi doctor
 ```
 
-`plan` and `doctor` do not call River or Modal. The paid run is `pwendi.runner.run_all` after the keys and the Harbor cache are present, on a machine that will not sleep.
+`make smoke` is the local harness check. It does not call River or Modal. The live one-task smoke and the 20-task table both need keys, the Harbor cache, and a machine that will not sleep.

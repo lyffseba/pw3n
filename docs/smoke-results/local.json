@@ -1,0 +1,12 @@
+{
+  "kind": "local_harness_smoke",
+  "date": "2026-12-01T06:16:02Z",
+  "calls_river": false,
+  "calls_modal": false,
+  "qwen_score": null,
+  "tool_reply": "Wrote 6 bytes to /app/hello.txt.",
+  "passed": true,
+  "correctness": 1.0,
+  "tool_calls": 1,
+  "sandbox_closed": false
+}
