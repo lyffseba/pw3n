@@ -14,16 +14,35 @@ from pw3n.river import completion_body
 ROOT = Path(__file__).resolve().parents[2]
 HELDOUT = ROOT / "data" / "heldout_tasks.json"
 PINGI = ROOT / "data" / "reference" / "pingi.jsonl"
+REQUIRED = ("RIVER_API_KEY", "MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET")
+OPTIONAL = ("HF_TOKEN",)
+
+
+def load_dotenv(path: Path = ROOT / ".env") -> None:
+    """Load .env into the process. Never print values."""
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip("'\"")
+        if key and value and key not in os.environ:
+            os.environ[key] = value
 
 
 def doctor() -> int:
-    keys = ("RIVER_API_KEY", "MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET")
+    load_dotenv()
+    keys = (*REQUIRED, *OPTIONAL)
     print("pw3n doctor")
     missing = False
     for key in keys:
         state = "set" if os.environ.get(key) else "missing"
         print(f"  {key}: {state}")
-        missing = missing or state == "missing"
+        if key in REQUIRED:
+            missing = missing or state == "missing"
     harbor = Path.home() / ".cache" / "harbor" / "tasks"
     print(f"  harbor cache: {'present' if harbor.is_dir() else 'missing'}")
     if missing or not harbor.is_dir():

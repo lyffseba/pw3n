@@ -9,6 +9,7 @@ PINGI trained Inkling-2-Mini before anyone scored base `Qwen/Qwen3.8-27B` on the
 | Protocol | [docs/PROTOCOL.md](docs/PROTOCOL.md) |
 | River, Modal, and pi | [docs/RIVER.md](docs/RIVER.md) |
 | Smoke | [docs/SMOKE.md](docs/SMOKE.md) |
+| Keys | [docs/KEYS.md](docs/KEYS.md) |
 | PINGI record | [FINDINGS.md](https://github.com/lyffseba/pingi/blob/main/docs/FINDINGS.md) |
 | Research notes | [lyffseba/xai](https://github.com/lyffseba/xai) |
 
