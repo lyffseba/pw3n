@@ -84,12 +84,26 @@ def main(argv: list[str] | None = None) -> int:
             print("compare needs --results path/to/qwen.jsonl", file=sys.stderr)
             return 2
         return compare(args.results)
-    print(
-        "run is not launched from an unattended shell. "
-        "Set the keys, keep the machine awake, then call pw3n.runner.main explicitly.",
-        file=sys.stderr,
-    )
-    return 2
+    return _run()
+
+
+def _run() -> int:
+    import asyncio
+
+    from pw3n.modal_box import ModalBox
+    from pw3n.river import RiverClient
+    from pw3n.runner import run_all
+
+    load_dotenv()
+    missing = [key for key in REQUIRED if not os.environ.get(key)]
+    if missing or not (Path.home() / ".cache/harbor/tasks").is_dir():
+        print("not ready:", ", ".join(missing) or "harbor cache missing", file=sys.stderr)
+        return 2
+    out = ROOT / "artifacts" / "evals" / "qwen-none.jsonl"
+    print(f"starting aligned 20-task run, thinking=none, output={out}", flush=True)
+    asyncio.run(run_all(HELDOUT, out, RiverClient(), ModalBox.open))
+    print(render("Qwen vs published pingi-pilot", paired(load_jsonl(PINGI), load_jsonl(out))))
+    return 0
 
 
 if __name__ == "__main__":

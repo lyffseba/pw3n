@@ -6,6 +6,7 @@ PINGI trained Inkling-2-Mini before anyone scored base `Qwen/Qwen3.8-27B` on the
 
 | | |
 |---|---|
+| Result | [docs/RESULTS.md](docs/RESULTS.md) |
 | Protocol | [docs/PROTOCOL.md](docs/PROTOCOL.md) |
 | River, Modal, and pi | [docs/RIVER.md](docs/RIVER.md) |
 | Smoke | [docs/SMOKE.md](docs/SMOKE.md) |
@@ -29,7 +30,7 @@ Do not average these.
 | 60 fresh tasks | Pilot 23/60, base 27/60, +3 / −7 |
 | 10 disagreements at `high` | Both worse than their `none` scores on that slice |
 
-pw3n adds Qwen on the original 20. That cell is empty until a live run.
+pw3n adds Qwen on the original 20. The live run on 2026-12-01 scored 8/20. Base Inkling scored 10/20. The pilot scored 11/20. Against the pilot that is +1 / −4. The full table is [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Commands
 

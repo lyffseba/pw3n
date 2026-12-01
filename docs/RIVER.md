@@ -18,4 +18,4 @@ The call is inference, not training. River's default for this model is reasoning
 
 ## When River training would help
 
-After this table exists. If Qwen is clearly ahead of `pingi-pilot`'s 11/20, a later LoRA belongs on River because the weights can leave with you. The environment would still be this Modal loop. River's RL library can call it. That is a different budget, and it is not this command.
+The table now exists. Qwen solved 8/20. The pilot solved 11/20. That is not a reason to train a Qwen adapter on this loop. A later LoRA would still be a different budget, and it is not this result.

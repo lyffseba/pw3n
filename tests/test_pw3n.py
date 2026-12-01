@@ -32,6 +32,22 @@ class ProtocolTest(unittest.TestCase):
         stats = paired(base, pingi)
         self.assertEqual(stats, {"n": 20, "left_passed": 10, "right_passed": 11, "right_only": 1, "left_only": 0})
 
+    def test_recorded_qwen_column(self):
+        qwen = load_jsonl(ROOT / "docs/results/qwen-none.jsonl")
+        base = load_jsonl(ROOT / "data/reference/base.jsonl")
+        pingi = load_jsonl(ROOT / "data/reference/pingi.jsonl")
+        self.assertEqual(set(qwen), set(base))
+        self.assertTrue(all(row["error"] is None for row in qwen.values()))
+        self.assertTrue(all(row["model"] == "Qwen/Qwen3.8-27B-FP8" for row in qwen.values()))
+        self.assertEqual(
+            paired(base, qwen),
+            {"n": 20, "left_passed": 10, "right_passed": 8, "right_only": 1, "left_only": 3},
+        )
+        self.assertEqual(
+            paired(pingi, qwen),
+            {"n": 20, "left_passed": 11, "right_passed": 8, "right_only": 1, "left_only": 4},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

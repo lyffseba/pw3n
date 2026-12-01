@@ -23,6 +23,6 @@ pw3n scores base `Qwen/Qwen3.8-27B` on the same 20 held-out Harbor tasks, `pi` t
 
 ## Status
 
-Local harness smoke passed on 2026-12-01. That smoke did not call River or Modal. The Qwen column is not filled in. Do not read this page as a model score.
+On 2026-12-01, `Qwen/Qwen3.8-27B-FP8` solved 8 of the 20 held-out tasks with thinking off. Base Inkling solved 10. `pingi-pilot` solved 11. Against the pilot that is +1 / −4. No weights are in this repository. The row file is [docs/results/qwen-none.jsonl](https://github.com/lyffseba/pw3n/blob/main/docs/results/qwen-none.jsonl). The write-up is [docs/RESULTS.md](https://github.com/lyffseba/pw3n/blob/main/docs/RESULTS.md).
 
-The PINGI reference vendored for the comparison is the 20-task check: base Inkling 10/20, `pingi-pilot` 11/20. A later separate 60-task check put that same pilot behind base Inkling, 23/60 vs 27/60. Do not average those checks.
+A later separate 60-task check put that same pilot behind base Inkling, 23/60 vs 27/60. Do not average those checks.

@@ -29,7 +29,7 @@ PINGI's own later checks are separate and are not averaged into this table.
 | 60 fresh tasks, 2026-11-27 | Pilot 23/60, base 27/60, +3 / −7 | [FINDINGS.md](https://github.com/lyffseba/pingi/blob/main/docs/FINDINGS.md) |
 | 10 disagreements at `high` | Both worse than their `none` scores on that slice | [high-check](https://github.com/lyffseba/pingi/blob/main/docs/high-check/README.md) |
 
-pw3n asks a different question: on the original 20 tasks, what does base Qwen3.8 score under this same loop? That number was missing when PINGI was trained. It is not a Terminal-Bench score, a SWE-bench score, or a comparison with `harness-hub/Qwen3.8-27B-pi-adapted` until those protocols are matched too.
+pw3n asks a different question: on the original 20 tasks, what does base Qwen3.8 score under this same loop? The 2026-12-01 run scored 8/20. The record is [RESULTS.md](RESULTS.md). It is not a Terminal-Bench score, a SWE-bench score, or a comparison with `harness-hub/Qwen3.8-27B-pi-adapted` until those protocols are matched too.
 
 ## Who does which job
 

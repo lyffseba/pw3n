@@ -26,14 +26,28 @@ class ModalBox(Sandbox):
         if not task.docker_image:
             raise RuntimeError(f"{task.task_name} has no docker_image. Refusing to build an image inside the eval.")
         image = modal.Image.from_registry(task.docker_image)
-        async with _CREATE_LOCK:
-            app = await modal.App.lookup.aio(
-                MODAL_APP,
-                create_if_missing=True,
-                environment_name=os.environ.get("PW3N_MODAL_ENVIRONMENT", MODAL_ENVIRONMENT),
-            )
-            sandbox = await modal.Sandbox.create.aio(app=app, image=image, timeout=timeout)
-        return cls(sandbox)
+        delay = 5
+        last_error: Exception | None = None
+        for attempt in range(6):
+            try:
+                async with _CREATE_LOCK:
+                    app = await modal.App.lookup.aio(
+                        MODAL_APP,
+                        create_if_missing=True,
+                        environment_name=os.environ.get("PW3N_MODAL_ENVIRONMENT", MODAL_ENVIRONMENT),
+                    )
+                    sandbox = await modal.Sandbox.create.aio(app=app, image=image, timeout=timeout)
+                return cls(sandbox)
+            except Exception as exc:
+                last_error = exc
+                text = str(exc)
+                retryable = "429" in text or "Too Many Requests" in text or "503" in text
+                if not retryable or attempt == 5:
+                    raise
+                print(f"modal retry {attempt + 1} for {task.task_name}", flush=True)
+                await asyncio.sleep(delay)
+                delay = min(delay * 2, 60)
+        raise RuntimeError(f"Modal sandbox was not created: {last_error}")
 
     async def run_command(self, command: str, workdir: str | None, timeout: int) -> Cmd:
         proc = await self._sandbox.exec.aio("bash", "-lc", command, timeout=timeout, workdir=workdir or "/")

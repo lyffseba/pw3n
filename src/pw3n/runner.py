@@ -27,9 +27,18 @@ from pw3n.tools import PiTools, Sandbox
 async def run_all(manifest: Path, output: Path, client: RiverClient, opener) -> None:
     tasks = load_heldout(manifest)
     sem = asyncio.Semaphore(CONCURRENCY)
-    results = await asyncio.gather(*(_one(task, client, opener, sem) for task in tasks))
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text("".join(json.dumps(row) + "\n" for row in results), encoding="utf-8")
+    output.write_text("", encoding="utf-8")
+    lock = asyncio.Lock()
+
+    async def finish(task: Task) -> dict:
+        row = await _one(task, client, opener, sem)
+        async with lock:
+            with output.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(row) + "\n")
+        return row
+
+    await asyncio.gather(*(finish(task) for task in tasks))
 
 
 async def _one(task: Task, client: RiverClient, opener, sem: asyncio.Semaphore) -> dict:
@@ -47,8 +56,8 @@ async def _one(task: Task, client: RiverClient, opener, sem: asyncio.Semaphore) 
             turns = 0
             for _ in range(MAX_TURNS):
                 turns += 1
-                payload = client.complete(messages)
-                message = payload["choices"][0]["message"]
+                payload = await asyncio.to_thread(client.complete, messages)
+                message = _assistant_message(payload["choices"][0]["message"])
                 messages.append(message)
                 calls = message.get("tool_calls") or []
                 if not calls:
@@ -111,6 +120,17 @@ async def _grade(sandbox: Sandbox, task: Task) -> tuple[bool, float]:
         score = float(reward.stdout.strip())
         return score >= 1.0, score
     return False, 0.0
+
+
+def _assistant_message(message: dict) -> dict:
+    cleaned = {
+        "role": "assistant",
+        "content": message.get("content") or "",
+    }
+    calls = message.get("tool_calls") or []
+    if calls:
+        cleaned["tool_calls"] = calls
+    return cleaned
 
 
 def _row(name: str, passed: bool, correctness: float, turns: int, tools: PiTools | None, start: float, error: str | None) -> dict:

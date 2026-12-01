@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from typing import Any
 
 from pw3n.protocol import MAX_TOKENS, REASONING_EFFORT, RIVER_BASE_URL, RIVER_MODEL, TEMPERATURE
@@ -117,5 +118,19 @@ class RiverClient:
             headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=180) as response:
-            return json.loads(response.read().decode())
+        import urllib.error
+
+        delay = 5.0
+        for attempt in range(8):
+            try:
+                with urllib.request.urlopen(req, timeout=600) as response:
+                    return json.loads(response.read().decode())
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (429, 500, 502, 503, 504) or attempt == 7:
+                    raise
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                wait = float(retry_after) if retry_after and retry_after.isdigit() else delay
+                print(f"river retry {attempt + 1} after HTTP {exc.code}, waiting {wait:.0f}s", flush=True)
+                time.sleep(wait)
+                delay = min(delay * 2, 60)
+        raise RuntimeError("River request failed after retries")
