@@ -9,10 +9,10 @@ from __future__ import annotations
 import asyncio
 import os
 
-from pwendi.protocol import MODAL_APP, MODAL_ENVIRONMENT
-from pwendi.tools import Cmd, Sandbox
+from pw3n.protocol import MODAL_APP, MODAL_ENVIRONMENT
+from pw3n.tools import Cmd, Sandbox
 
-_CREATE_LOCK = asyncio.Semaphore(int(os.environ.get("PWENDI_MODAL_CONCURRENCY", "2")))
+_CREATE_LOCK = asyncio.Semaphore(int(os.environ.get("PW3N_MODAL_CONCURRENCY", "2")))
 
 
 class ModalBox(Sandbox):
@@ -30,7 +30,7 @@ class ModalBox(Sandbox):
             app = await modal.App.lookup.aio(
                 MODAL_APP,
                 create_if_missing=True,
-                environment_name=os.environ.get("PWENDI_MODAL_ENVIRONMENT", MODAL_ENVIRONMENT),
+                environment_name=os.environ.get("PW3N_MODAL_ENVIRONMENT", MODAL_ENVIRONMENT),
             )
             sandbox = await modal.Sandbox.create.aio(app=app, image=image, timeout=timeout)
         return cls(sandbox)

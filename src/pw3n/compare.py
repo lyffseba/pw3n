@@ -1,4 +1,4 @@
-"""Compare a pwendi jsonl with the published PINGI rows. No network."""
+"""Compare a pw3n jsonl with the published PINGI rows. No network."""
 
 from __future__ import annotations
 

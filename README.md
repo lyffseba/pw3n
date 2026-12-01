@@ -1,8 +1,8 @@
-# pwendi
+# pw3n
 
 The missing Qwen column for the PINGI bench.
 
-PINGI trained Inkling-2-Mini before anyone scored base `Qwen/Qwen3.8-27B` on the same tasks. pwendi is that comparison. It does not train a model and it does not release weights.
+PINGI trained Inkling-2-Mini before anyone scored base `Qwen/Qwen3.8-27B` on the same tasks. pw3n is that comparison. It does not train a model and it does not release weights.
 
 | | |
 |---|---|
@@ -28,14 +28,14 @@ Do not average these.
 | 60 fresh tasks | Pilot 23/60, base 27/60, +3 / −7 |
 | 10 disagreements at `high` | Both worse than their `none` scores on that slice |
 
-pwendi adds Qwen on the original 20. That cell is empty until a live run.
+pw3n adds Qwen on the original 20. That cell is empty until a live run.
 
 ## Commands
 
 ```bash
 make test
 make smoke
-PYTHONPATH=src python3 -m pwendi plan
+PYTHONPATH=src python3 -m pw3n plan
 ```
 
 `make smoke` is the local harness check. It does not call River or Modal. The live one-task smoke and the 20-task table both need keys, the Harbor cache, and a machine that will not sleep.

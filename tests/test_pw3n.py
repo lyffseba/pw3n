@@ -2,9 +2,9 @@ import json
 import unittest
 from pathlib import Path
 
-from pwendi.compare import load_jsonl, paired
-from pwendi.edits import apply_pi_edits
-from pwendi.river import completion_body
+from pw3n.compare import load_jsonl, paired
+from pw3n.edits import apply_pi_edits
+from pw3n.river import completion_body
 
 ROOT = Path(__file__).resolve().parents[1]
 

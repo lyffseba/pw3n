@@ -8,16 +8,16 @@ tags:
 - benchmark
 ---
 
-# pwendi
+# pw3n
 
 **Benchmark record. Not a trained model. No weights in this repository.**
 
-pwendi scores base `Qwen/Qwen3.8-27B` on the same 20 held-out Harbor tasks, `pi` tools, and thinking-off settings used for the PINGI paired eval. River serves the model. Modal runs the sandbox.
+pw3n scores base `Qwen/Qwen3.8-27B` on the same 20 held-out Harbor tasks, `pi` tools, and thinking-off settings used for the PINGI paired eval. River serves the model. Modal runs the sandbox.
 
 | | |
 |---|---|
-| Code | https://github.com/lyffseba/pwendi |
-| Protocol | https://github.com/lyffseba/pwendi/blob/main/docs/PROTOCOL.md |
+| Code | https://github.com/lyffseba/pw3n |
+| Protocol | https://github.com/lyffseba/pw3n/blob/main/docs/PROTOCOL.md |
 | PINGI findings | https://github.com/lyffseba/pingi/blob/main/docs/FINDINGS.md |
 | Research notes | https://github.com/lyffseba/xai |
 

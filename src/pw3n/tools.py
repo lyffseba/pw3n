@@ -6,7 +6,7 @@ import posixpath
 import shlex
 from dataclasses import dataclass, field
 
-from pwendi.edits import apply_pi_edits
+from pw3n.edits import apply_pi_edits
 
 MAX_READ_LINES = 500
 MAX_READ_BYTES = 24 * 1024

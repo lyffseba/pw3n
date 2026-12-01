@@ -1,6 +1,6 @@
 # Protocol
 
-pwendi scores base Qwen on the same agent loop PINGI used for its 20-task paired eval. It does not retrain PINGI, and it does not replace the later 60-task finding.
+pw3n scores base Qwen on the same agent loop PINGI used for its 20-task paired eval. It does not retrain PINGI, and it does not replace the later 60-task finding.
 
 ## What is held fixed
 
@@ -14,7 +14,7 @@ pwendi scores base Qwen on the same agent loop PINGI used for its 20-task paired
 | Generation cap | 4096 tokens | PINGI eval |
 | Turn cap | 25 | PINGI eval |
 | Grader | Harbor `tests/test.sh`, pass if reward `>= 1` | Same verifier |
-| Sandbox | Modal, environment `pingi`, app `pwendi` | [Modal sandboxes](https://modal.com/docs/guide/sandboxes). Environment `main` killed PINGI sandboxes before exec. |
+| Sandbox | Modal, environment `pingi`, app `pw3n` | [Modal sandboxes](https://modal.com/docs/guide/sandboxes). Environment `main` killed PINGI sandboxes before exec. |
 | Model call | River inference `Qwen/Qwen3.8-27B-FP8` | [River inference](https://docs.river.ai/guides/inference.md). Not the training API. |
 
 The published Inkling rows are vendored at [`data/reference/`](../data/reference/) so the comparison does not depend on a live Tinker session.
@@ -29,7 +29,7 @@ PINGI's own later checks are separate and are not averaged into this table.
 | 60 fresh tasks, 2026-11-27 | Pilot 23/60, base 27/60, +3 / −7 | [FINDINGS.md](https://github.com/lyffseba/pingi/blob/main/docs/FINDINGS.md) |
 | 10 disagreements at `high` | Both worse than their `none` scores on that slice | [high-check](https://github.com/lyffseba/pingi/blob/main/docs/high-check/README.md) |
 
-pwendi asks a different question: on the original 20 tasks, what does base Qwen3.8 score under this same loop? That number was missing when PINGI was trained. It is not a Terminal-Bench score, a SWE-bench score, or a comparison with `harness-hub/Qwen3.8-27B-pi-adapted` until those protocols are matched too.
+pw3n asks a different question: on the original 20 tasks, what does base Qwen3.8 score under this same loop? That number was missing when PINGI was trained. It is not a Terminal-Bench score, a SWE-bench score, or a comparison with `harness-hub/Qwen3.8-27B-pi-adapted` until those protocols are matched too.
 
 ## Who does which job
 

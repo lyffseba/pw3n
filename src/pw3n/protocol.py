@@ -14,7 +14,7 @@ SANDBOX_TIMEOUT = 2400
 COMMAND_TIMEOUT = 120
 GRADER_TIMEOUT = 300
 MODAL_ENVIRONMENT = "pingi"  # the environment that actually executed Harbor test.sh
-MODAL_APP = "pwendi"
+MODAL_APP = "pw3n"
 
 PI_SYSTEM_PROMPT = """You are PINGI, a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.
 

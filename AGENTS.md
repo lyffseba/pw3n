@@ -1,4 +1,4 @@
-# pwendi
+# pw3n
 
 Do not start `runner.run_all` unless the user explicitly asks to spend River and Modal money.
 

@@ -11,7 +11,7 @@ import shlex
 import time
 from pathlib import Path
 
-from pwendi.protocol import (
+from pw3n.protocol import (
     COMMAND_TIMEOUT,
     CONCURRENCY,
     GRADER_TIMEOUT,
@@ -19,9 +19,9 @@ from pwendi.protocol import (
     PI_SYSTEM_PROMPT,
     SANDBOX_TIMEOUT,
 )
-from pwendi.river import RiverClient, parse_tool_arguments
-from pwendi.tasks import Task, load_heldout
-from pwendi.tools import PiTools, Sandbox
+from pw3n.river import RiverClient, parse_tool_arguments
+from pw3n.tasks import Task, load_heldout
+from pw3n.tools import PiTools, Sandbox
 
 
 async def run_all(manifest: Path, output: Path, client: RiverClient, opener) -> None:
@@ -86,7 +86,7 @@ async def _workdir(sandbox: Sandbox, task: Task) -> str:
         target = f"{workdir.rstrip('/')}/setup.sh"
         await sandbox.write_file(target, task.setup_script.read_text(encoding="utf-8"), executable=True)
         await sandbox.run_command(
-            f"bash {shlex.quote(target)} > /tmp/pwendi_setup.log 2>&1; rc=$?; rm -f {shlex.quote(target)}; exit $rc",
+            f"bash {shlex.quote(target)} > /tmp/pw3n_setup.log 2>&1; rc=$?; rm -f {shlex.quote(target)}; exit $rc",
             workdir,
             900,
         )

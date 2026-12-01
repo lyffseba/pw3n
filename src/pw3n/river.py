@@ -6,7 +6,7 @@ import json
 import os
 from typing import Any
 
-from pwendi.protocol import MAX_TOKENS, REASONING_EFFORT, RIVER_BASE_URL, RIVER_MODEL, TEMPERATURE
+from pw3n.protocol import MAX_TOKENS, REASONING_EFFORT, RIVER_BASE_URL, RIVER_MODEL, TEMPERATURE
 
 TOOL_SPECS: list[dict[str, Any]] = [
     {

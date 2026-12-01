@@ -1,4 +1,4 @@
-"""pwendi doctor, plan, and compare. `run` is the paid Modal + River eval."""
+"""pw3n doctor, plan, and compare. `run` is the paid Modal + River eval."""
 
 from __future__ import annotations
 
@@ -7,9 +7,9 @@ import os
 import sys
 from pathlib import Path
 
-from pwendi.compare import load_jsonl, paired, render
-from pwendi.protocol import MODAL_APP, MODAL_ENVIRONMENT, REASONING_EFFORT, RIVER_MODEL
-from pwendi.river import completion_body
+from pw3n.compare import load_jsonl, paired, render
+from pw3n.protocol import MODAL_APP, MODAL_ENVIRONMENT, REASONING_EFFORT, RIVER_MODEL
+from pw3n.river import completion_body
 
 ROOT = Path(__file__).resolve().parents[2]
 HELDOUT = ROOT / "data" / "heldout_tasks.json"
@@ -18,7 +18,7 @@ PINGI = ROOT / "data" / "reference" / "pingi.jsonl"
 
 def doctor() -> int:
     keys = ("RIVER_API_KEY", "MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET")
-    print("pwendi doctor")
+    print("pw3n doctor")
     missing = False
     for key in keys:
         state = "set" if os.environ.get(key) else "missing"
@@ -34,7 +34,7 @@ def doctor() -> int:
 
 def plan() -> int:
     body = completion_body([{"role": "user", "content": "<task instruction>"}])
-    print("pwendi plan — no request sent")
+    print("pw3n plan — no request sent")
     print(f"  model: {RIVER_MODEL}")
     print(f"  endpoint: River inference chat/completions, reasoning_effort={REASONING_EFFORT}")
     print(f"  tools: {[tool['function']['name'] for tool in body['tools']]}")
@@ -52,7 +52,7 @@ def compare(qwen_path: Path) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="pwendi")
+    parser = argparse.ArgumentParser(prog="pw3n")
     parser.add_argument("command", choices=("doctor", "plan", "compare", "run"))
     parser.add_argument("--results", type=Path)
     args = parser.parse_args(argv)
@@ -67,7 +67,7 @@ def main(argv: list[str] | None = None) -> int:
         return compare(args.results)
     print(
         "run is not launched from an unattended shell. "
-        "Set the keys, keep the machine awake, then call pwendi.runner.main explicitly.",
+        "Set the keys, keep the machine awake, then call pw3n.runner.main explicitly.",
         file=sys.stderr,
     )
     return 2

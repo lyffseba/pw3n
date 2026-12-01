@@ -4,7 +4,7 @@ Two different checks. Do not mix them.
 
 ## 1. Local harness smoke — ran
 
-Date: 2026-12-01. Command: `PYTHONPATH=src python3 -m pwendi.smoke`.
+Date: 2026-12-01. Command: `PYTHONPATH=src python3 -m pw3n.smoke`.
 
 This ran the `write` tool and the Harbor grade path against an in-memory sandbox. The fixture task was "write `hello` to `hello.txt`". The grader returned reward `1`. No River request was sent. No Modal sandbox was created. This is not a Qwen score.
 

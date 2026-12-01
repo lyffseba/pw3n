@@ -8,9 +8,9 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pwendi.runner import _grade
-from pwendi.tasks import Task
-from pwendi.tools import Cmd, PiTools, Sandbox
+from pw3n.runner import _grade
+from pw3n.tasks import Task
+from pw3n.tools import Cmd, PiTools, Sandbox
 
 
 class MemorySandbox(Sandbox):
@@ -55,7 +55,7 @@ async def run() -> dict:
         (tests / "test.sh").write_text("#!/bin/sh\necho 1 > /logs/verifier/reward.txt\n", encoding="utf-8")
         task = Task(
             task_name="local-hello",
-            source="pwendi-smoke",
+            source="pw3n-smoke",
             instruction="Write hello to hello.txt.",
             task_dir=task_dir,
             config={},
