@@ -24,7 +24,26 @@ from pw3n.tasks import Task, load_heldout
 from pw3n.tools import PiTools, Sandbox
 
 
-async def run_all(manifest: Path, output: Path, client: RiverClient, opener) -> None:
+def _save_trajectory(folder: Path, task_name: str, messages: list[dict], row: dict) -> None:
+    """Write one task's full message list so failures can be diagnosed later."""
+    folder.mkdir(parents=True, exist_ok=True)
+    safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in task_name)
+    record = {
+        "task_name": task_name,
+        "passed": row.get("passed"),
+        "error": row.get("error"),
+        "messages": messages,
+    }
+    (folder / f"{safe}.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+
+
+async def run_all(
+    manifest: Path,
+    output: Path,
+    client: RiverClient,
+    opener,
+    save_trajectories: bool = True,
+) -> None:
     tasks = load_heldout(manifest)
     sem = asyncio.Semaphore(CONCURRENCY)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -32,17 +51,22 @@ async def run_all(manifest: Path, output: Path, client: RiverClient, opener) -> 
     lock = asyncio.Lock()
 
     async def finish(task: Task) -> dict:
-        row = await _one(task, client, opener, sem)
+        row, messages = await _one(task, client, opener, sem)
         async with lock:
             with output.open("a", encoding="utf-8") as handle:
                 handle.write(json.dumps(row) + "\n")
+            if save_trajectories:
+                _save_trajectory(output.parent / "trajectories", task.task_name, messages, row)
         return row
 
     await asyncio.gather(*(finish(task) for task in tasks))
 
 
-async def _one(task: Task, client: RiverClient, opener, sem: asyncio.Semaphore) -> dict:
+async def _one(
+    task: Task, client: RiverClient, opener, sem: asyncio.Semaphore
+) -> tuple[dict, list[dict]]:
     start = time.monotonic()
+    messages: list[dict] = []
     async with sem:
         sandbox = None
         try:
@@ -67,13 +91,13 @@ async def _one(task: Task, client: RiverClient, opener, sem: asyncio.Semaphore) 
                     try:
                         args = parse_tool_arguments(call["function"].get("arguments"))
                         text = await tools.call(name, args)
-                    except Exception as exc:
+                    except Exception as exc:  # noqa: BLE001 - report any tool failure to the model
                         text = f"Tool error: {exc}"
                     messages.append({"role": "tool", "tool_call_id": call.get("id", name), "content": text})
             passed, correctness = await _grade(sandbox, task)
-            return _row(task.task_name, passed, correctness, turns, tools, start, None)
-        except Exception as exc:
-            return _row(task.task_name, False, 0.0, 0, None, start, str(exc))
+            return _row(task.task_name, passed, correctness, turns, tools, start, None), messages
+        except Exception as exc:  # noqa: BLE001 - record the failure in the task row
+            return _row(task.task_name, False, 0.0, 0, None, start, str(exc)), messages
         finally:
             if sandbox is not None:
                 await sandbox.close()

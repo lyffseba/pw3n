@@ -65,7 +65,7 @@ class ModalBox(Sandbox):
         try:
             text = await self._sandbox.filesystem.read_text.aio(path)
             return Cmd(0, stdout=text)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - any read failure becomes a tool error
             return Cmd(1, stderr=str(exc))
 
     async def write_file(self, path: str, content: str | bytes, executable: bool = False, timeout: int = 60) -> Cmd:

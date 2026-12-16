@@ -1,0 +1,52 @@
+"""Repository layout checks: experiment log, versioned config, CI workflow.
+
+These tests read files only. They make no network or paid API calls.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RUN_IDS = ["smoke", "pilot-train", "eval-20", "eval-60", "high-check", "pw3n-qwen-20"]
+
+
+class LayoutTest(unittest.TestCase):
+    def test_experiment_log_lists_every_run_separately(self):
+        text = (ROOT / "EXPERIMENTS.md").read_text(encoding="utf-8")
+        for run_id in RUN_IDS:
+            self.assertIn(f"`{run_id}`", text)
+        for column in ["Date", "Model", "Backend", "Settings", "Manifest", "Score", "Cost", "Decision"]:
+            self.assertIn(column, text)
+        self.assertIn("do not average", text.lower())
+        self.assertIn("8/20", text)
+
+    def test_readme_is_short_and_points_to_the_log(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertLessEqual(len(text.splitlines()), 130)
+        self.assertIn("EXPERIMENTS.md", text)
+        self.assertIn("configs/", text)
+        self.assertIn("River inference call", text)
+
+    def test_eval_config_matches_protocol_constants(self):
+        from pw3n import protocol
+
+        data = json.loads((ROOT / "configs" / "eval.v1.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["schema_version"], 1)
+        for key, value in data["settings"].items():
+            self.assertEqual(getattr(protocol, key), value, key)
+        self.assertEqual(data["settings"]["REASONING_EFFORT"], "none")
+
+    def test_ci_workflow_is_small_pinned_and_secret_free(self):
+        text = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"runs-on:\s*(\S+)", text), ["ubuntu-24.04"])
+        self.assertIn("timeout-minutes:", text)
+        self.assertIn("cancel-in-progress: true", text)
+        self.assertIn("pytest", text)
+        self.assertIn("ruff check", text)
+        self.assertNotIn("secrets.", text)
+        self.assertIsNone(re.search(r"(TINKER|RIVER|MODAL|HF|WANDB)_API_KEY|MODAL_TOKEN", text))
+        self.assertIn("permissions:", text)

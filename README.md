@@ -13,15 +13,15 @@ PINGI trained Inkling-2-Mini before anyone scored base `Qwen/Qwen3.8-27B` on the
 | Keys | [docs/KEYS.md](docs/KEYS.md) |
 | PINGI record | [FINDINGS.md](https://github.com/lyffseba/pingi/blob/main/docs/FINDINGS.md) |
 | Research notes | [lyffseba/xai](https://github.com/lyffseba/xai) |
+| Experiment log | [EXPERIMENTS.md](EXPERIMENTS.md) |
+| Settings | [configs/eval.v1.json](configs/eval.v1.json) |
 
 ## What is held fixed
-
 Same 20 held-out Harbor tasks. Same `pi` tools: `read`, `bash`, `edit`, `write`. Thinking off, temperature `0`, 25 turns, 4096 generation tokens. Modal runs `test.sh`. River only answers the model call, at inference prices, with `reasoning_effort=none`.
 
 If that field is omitted, River runs Qwen3.8 at `xhigh`. That would not be this benchmark.
 
 ## What PINGI already measured
-
 Do not average these.
 
 | Check | Result |
@@ -32,8 +32,9 @@ Do not average these.
 
 pw3n adds Qwen on the original 20. The live run on 2026-12-01 scored 8/20. Base Inkling scored 10/20. The pilot scored 11/20. Against the pilot that is +1 / −4. The full table is [docs/RESULTS.md](docs/RESULTS.md).
 
-## Continue on another machine
+Tests: `make test` or `PYTHONPATH=src python3 -m pytest -q tests` (no River or Modal calls). Runs now save each task's full message list to `artifacts/evals/trajectories/<task>.json` by default; see [EXPERIMENTS.md](EXPERIMENTS.md).
 
+## Continue on another machine
 The 20-task table is already recorded. Cloning this repo is enough to read it. Do not run `pw3n run` again unless a new paid table is intended: that command spends River and Modal money and overwrites `artifacts/evals/qwen-none.jsonl`. The committed rows are [docs/results/qwen-none.jsonl](docs/results/qwen-none.jsonl).
 
 No API key belongs in this file. Put keys only in `pw3n/.env`, which is gitignored. Create new keys on the new machine. Do not copy them into chat or a commit.
