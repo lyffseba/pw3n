@@ -5,7 +5,7 @@ Settings live in [configs/eval.v1.json](configs/eval.v1.json). PINGI details: [l
 
 | ID | Date | Model | Backend | Settings | Manifest | Score | Cost | Decision |
 |---|---|---|---|---|---|---|---|---|
-| `pingi-smoke` | 2026-11-21 | Inkling-2-Mini, LoRA r32 | Tinker RL + local Docker | 3 steps, thinking `none` | Terminal-Bench 2.0 | infrastructure only | ~$0.25 estimate | Not a benchmark. |
+| `pingi-smoke` | 2026-11-21 | Inkling-2-Mini, LoRA r32 | Tinker RL + local Docker | 3 steps, thinking `none` | Terminal-Bench 2.0 | infrastructure only | not recorded | Not a benchmark. |
 | `pilot-train` | 2026-11-21 | Inkling-2-Mini, LoRA r32 | Tinker RL + Modal | 20 batches, thinking `none`, lr 1e-5 | scale800 + termgrade training mix | completed | $18.73 Tinker, excl. Modal | Checkpoint private. |
 | `eval-20` | 2026-11-22 | pilot vs base Inkling-2-Mini | Tinker sampling + Modal | thinking `none`, temperature 0.0, 25 turns, 4096 tokens | PINGI 20-task manifest | pilot 11/20, base 10/20 | not recorded separately | Reference columns for pw3n. |
 | `eval-60` | 2026-11-27 | pilot vs base Inkling-2-Mini | Tinker sampling + Modal | thinking `none`, temperature 0.0, 25 turns, 4096 tokens | 60 fresh tasks | pilot 23/60, base 27/60 | not recorded separately | Do not scale the pilot. |
