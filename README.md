@@ -13,6 +13,8 @@ PINGI trained Inkling-2-Mini before anyone scored base `Qwen/Qwen3.8-27B` on the
 | Keys | [docs/KEYS.md](docs/KEYS.md) |
 | PINGI record | [FINDINGS.md](https://github.com/lyffseba/pingi/blob/main/docs/FINDINGS.md) |
 | Research notes | [lyffseba/xai](https://github.com/lyffseba/xai) |
+| Experiment log | [EXPERIMENTS.md](EXPERIMENTS.md) |
+| Settings | [configs/eval.v1.json](configs/eval.v1.json) |
 
 ## What is held fixed
 
@@ -31,6 +33,10 @@ Do not average these.
 | 10 disagreements at `high` | Both worse than their `none` scores on that slice |
 
 pw3n adds Qwen on the original 20. The live run on 2026-12-01 scored 8/20. Base Inkling scored 10/20. The pilot scored 11/20. Against the pilot that is +1 / −4. The full table is [docs/RESULTS.md](docs/RESULTS.md).
+
+## Tests
+
+Tests: `make test` or `PYTHONPATH=src python3 -m pytest -q tests` (no River or Modal calls). Runs now save each task's full message list to `artifacts/evals/trajectories/<index>-<task>-<hash>.json` by default; see [EXPERIMENTS.md](EXPERIMENTS.md).
 
 ## Continue on another machine
 

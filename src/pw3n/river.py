@@ -7,7 +7,13 @@ import os
 import time
 from typing import Any
 
-from pw3n.protocol import MAX_TOKENS, REASONING_EFFORT, RIVER_BASE_URL, RIVER_MODEL, TEMPERATURE
+from pw3n.protocol import (
+    MAX_TOKENS,
+    REASONING_EFFORT,
+    RIVER_BASE_URL,
+    RIVER_MODEL,
+    TEMPERATURE,
+)
 
 TOOL_SPECS: list[dict[str, Any]] = [
     {
@@ -97,7 +103,7 @@ def parse_tool_arguments(raw: Any) -> dict[str, Any]:
         return {}
     parsed = json.loads(raw)
     if not isinstance(parsed, dict):
-        raise ValueError("tool arguments must be an object")
+        raise TypeError("tool arguments must be an object")
     return parsed
 
 

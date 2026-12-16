@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from pw3n.runner import _grade
@@ -63,7 +63,7 @@ async def run() -> dict:
         passed, score = await _grade(sandbox, task)
     return {
         "kind": "local_harness_smoke",
-        "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "date": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "calls_river": False,
         "calls_modal": False,
         "qwen_score": None,
